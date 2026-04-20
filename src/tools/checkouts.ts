@@ -8,6 +8,7 @@ export async function createCheckout(
     successUrl?: string;
     customerEmail?: string;
     customerName?: string;
+    externalCustomerId?: string;
     metadata?: Record<string, string>;
   }
 ): Promise<string> {

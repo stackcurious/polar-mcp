@@ -229,17 +229,24 @@ server.tool(
       .optional()
       .describe("Pre-fill the customer email field."),
     customer_name: z.string().optional(),
+    external_customer_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional. Customer ID in your system. If a matching customer exists on Polar, the order will link to them; otherwise a new one is created."
+      ),
     metadata: z
       .record(z.string(), z.string())
       .optional()
       .describe("Arbitrary string-keyed metadata to attach to the checkout."),
   },
-  async ({ products, success_url, customer_email, customer_name, metadata }) => {
+  async ({ products, success_url, customer_email, customer_name, external_customer_id, metadata }) => {
     const text = await createCheckout(polar, {
       products,
       successUrl: success_url,
       customerEmail: customer_email,
       customerName: customer_name,
+      externalCustomerId: external_customer_id,
       metadata,
     });
     return { content: [{ type: "text", text }] };
