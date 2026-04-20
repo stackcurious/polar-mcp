@@ -1,0 +1,54 @@
+{
+  "name": "@stackcurious/polar-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Polar.sh — give your AI agent control of products, checkouts, subscriptions, customers, and license keys",
+  "main": "dist/index.js",
+  "bin": {
+    "polar-mcp": "dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "polar",
+    "polar-sh",
+    "billing",
+    "subscriptions",
+    "checkouts",
+    "license-keys",
+    "model-context-protocol",
+    "ai-agent",
+    "stripe-alternative",
+    "revenuecat-alternative"
+  ],
+  "author": "Q <q@getqpro.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stackcurious/polar-mcp.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@polar-sh/sdk": "^0.47.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
